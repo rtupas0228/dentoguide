@@ -1,8 +1,10 @@
 const principles = [["RSS: retention, support, stability", "Selective pressure; neutral zone; functional border molding", "Gysi and Boucher — important CD contributors"], ["Rigid cross-arch connection; reciprocation; support; indirect retention", "RPI: rest, proximal plate, I-bar. Applegate rules", "Kennedy and Applegate"], ["Retention, resistance, ferrule", "Conserve tissue; protect pulp and periodontium", "Named designs and techniques"], ["Diagnosis, cleaning, shaping, disinfection and sealing", "Cold/EPT = sensibility; percussion = apical response", "TATCD: tells, ask, test, correlate, diagnose"], ["Biofilm control, attachment preservation, maintenance", "CAL = PD + recession when margin apical to CEJ", "MB-B-DB / ML-L-DL"], ["Anchorage, controlled force, tissue remodeling, retention", "Tip mesiodistal; torque buccolingual", "Angle — modern orthodontics; Andrews — six keys"], ["Prevention, behavior guidance, developmental assessment", "Tell-show-do; dose calculations require measured weight", "Pulpotomy vs pulpectomy"], ["Preserve tooth structure, isolation, restore form/function", "Black classes; adhesion", "G.V. Black — operative dentistry"], ["Biocompatibility, dimensional stability, strength, handling", "Silane couples filler and matrix", "Syneresis loses liquid; imbibition gains liquid"], ["Asepsis, tissue preservation, hemostasis, follow-up", "Assess history, imaging, consent", "Hemo = blood; stasis = stopping"], ["Accurate weight, lowest effective dose, aspiration, monitoring", "Percent × 10 = mg/mL; allergy is not dose dependent", "An = without; esthesia = sensation"], ["Indications, contraindications, interactions, dose limits", "ADME; agonist versus antagonist", "Absorption, distribution, metabolism, excretion"], ["History, examination, differential diagnosis, investigation", "Describe lesion features systematically", "Xero = dry; stom = mouth"], ["Structure relates to function", "Ameloblast enamel; odontoblast dentin", "FDI permanent 1–4; primary 5–8"], ["Medical assessment, infection control, emergency readiness", "ABCDE; ASA classification", "Airway, breathing, circulation, disability, exposure"], ["Distinguish documented contributions from informal father titles", "Fauchard, Black, Angle, Wells, Morton, Röntgen", "Fauchard — modern dentistry, 1728"], ["Justification, optimization, accurate positioning", "SLOB; paralleling technique", "Radiolucent dark; radiopaque light"], ["Preserve evidence and chain of custody.", "Dental records can support human identification; bite marks cannot reliably identify a person.", "Locard exchange principle."], ["Homeostasis, transport and signaling.", "Osmosis, blood components and hormones.", "ICF inside; ECF outside cells."], ["Standard precautions for all patients.", "Hand hygiene, PPE, safe sharps and instrument processing.", "CPSS: clean, package, sterilize, store."], ["Autonomy, beneficence, nonmaleficence, justice, veracity.", "Informed consent is a communication process, not merely a signature.", "Course legal dates and requirements are not independently verified current law."]];
 
-let selected=-1, mode='study', q='', idx=0, flipped=false, quiz=[], qi=0, score=0, answered=false;
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let selected=-1, mode='welcome', q='', idx=0, flipped=false, quiz=[], qi=0, score=0, answered=false;
+let activeProfile='guest';try{activeProfile=localStorage.getItem('atlas_active_profile')||'guest'}catch{};
+const profileKey=k=>activeProfile==='guest'?k:'atlas_profile:'+encodeURIComponent(activeProfile)+':'+k;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(profileKey(k)))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(profileKey(k),JSON.stringify(v))}catch{}};
 let done=get('ddm_master',[]), checks=get('ddm_checks',{});
 
 const $=x=>document.getElementById(x);
@@ -30,6 +32,7 @@ function answer(k){
   answered=true;
   let c=quiz[qi];
   if(c.opts[k].id===c.id)score++;
+  if(qi===quiz.length-1)recordResult("Study exam",selected<0?"Mixed":data[selected].name,score,quiz.length);
   document.querySelectorAll('.option').forEach((b,i)=>{
     b.disabled=true;
     if(c.opts[i].id===c.id)b.classList.add('correct');
@@ -45,5 +48,4 @@ function calcLA(){
  const mg=kg*limit,per=pct*10*vol;
  $('laresult').textContent=mg.toFixed(1)+' mg arithmetic ceiling ÷ '+per.toFixed(1)+' mg/cartridge = '+(Math.floor(mg/per*100)/100).toFixed(2)+' cartridge equivalents (rounded down). Not a clinical dose recommendation. Verify drug, age, absolute limits, cumulative dose, vasoconstrictor and medical history.';
 }
-
 

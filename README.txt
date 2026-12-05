@@ -1,0 +1,2 @@
+Dental Study Atlas V21 — Modular Edition
+Extract the entire ZIP before opening index.html. Keep js and assets folders next to index.html. No server is required for normal offline use. For repository hosting, upload the CONTENTS of this folder, preserving all paths, and set index.html as the entry point. Original PDFs are stored in assets/pdfs. Images are stored in assets/images. Edit smaller JS files instead of the original 73 MB HTML. Do not upload this ZIP as the website itself.
